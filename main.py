@@ -1,12 +1,6 @@
-class Produto:
-    def __init__(self, nome, preco):
-        self.nome = nome
-        self.preco = preco
+from modelos.produto import Produto
+from modelos.item_carrinho import ItemCarrinho
 
-class ItemCarrinho:
-    def __init__(self, produto, quantidade):
-        self.produto = produto
-        self.quantidade = quantidade
 
 # Testando a classe Produto
 teclado = Produto("Teclado", 150.00)
@@ -17,6 +11,7 @@ print("Preço: R$", teclado.preco)
 
 print("Produto:", mouse.nome)
 print("Preço: R$", mouse.preco)
+
 
 # Testando a classe ItemCarrinho
 item = ItemCarrinho(teclado, 2)
