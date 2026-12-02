@@ -3,6 +3,10 @@ class Produto:
         self.nome = nome
         self.preco = preco
 
+class ItemCarrinho:
+    def __init__(self, produto, quantidade):
+        self.produto = produto
+        self.quantidade = quantidade
 
 # Testando a classe Produto
 teclado = Produto("Teclado", 150.00)
@@ -13,3 +17,10 @@ print("Preço: R$", teclado.preco)
 
 print("Produto:", mouse.nome)
 print("Preço: R$", mouse.preco)
+
+# Testando a classe ItemCarrinho
+item = ItemCarrinho(teclado, 2)
+
+print("Produto no carrinho:", item.produto.nome)
+print("Quantidade:", item.quantidade)
+print("Preço total:", item.produto.preco * item.quantidade)
