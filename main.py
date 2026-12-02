@@ -5,6 +5,11 @@ from modelos.cupom import Cupom
 from fretes.frete_padrao import FretePadrao
 from fretes.frete_expresso import FreteExpresso
 from fretes.retirada_loja import RetiradaLoja
+from fabricas.criador_entrega import (
+    CriadorFretePadrao,
+    CriadorFreteExpresso,
+    CriadorRetiradaLoja
+)
 
 # Testando a classe Produto
 teclado = Produto("Teclado", 150.00)
@@ -47,3 +52,18 @@ print("\n--- Testando Fretes ---")
 print("Frete padrão: R$", frete_padrao.calcular_frete())
 print("Frete expresso: R$", frete_expresso.calcular_frete())
 print("Retirada na loja: R$", retirada_loja.calcular_frete())
+
+# Testando as fábricas de frete
+criador_padrao = CriadorFretePadrao()
+criador_expresso = CriadorFreteExpresso()
+criador_retirada = CriadorRetiradaLoja()
+
+frete1 = criador_padrao.criar_frete()
+frete2 = criador_expresso.criar_frete()
+frete3 = criador_retirada.criar_frete()
+
+print("\n--- Testando Fábricas ---")
+
+print("Frete padrão: R$", frete1.calcular_frete())
+print("Frete expresso: R$", frete2.calcular_frete())
+print("Retirada na loja: R$", frete3.calcular_frete())
