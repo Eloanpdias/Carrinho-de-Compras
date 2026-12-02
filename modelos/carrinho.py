@@ -1,6 +1,8 @@
 class CarrinhoCompras:
     def __init__(self):
         self.itens = []
+        self.frete = None
+        self.cupom = None
 
     def adicionar_item(self, item):
         self.itens.append(item)
@@ -25,3 +27,23 @@ class CarrinhoCompras:
             subtotal += item.produto.preco * item.quantidade
 
         return subtotal
+
+    def definir_frete(self, frete):
+        self.frete = frete
+
+    def definir_cupom(self, cupom):
+        self.cupom = cupom
+
+    def calcular_total(self):
+        subtotal = self.calcular_subtotal()
+        desconto = 0
+
+        if self.cupom is not None:
+            desconto = self.cupom.calcular_desconto(subtotal)
+
+        valor_frete = 0
+
+        if self.frete is not None:
+            valor_frete = self.frete.calcular_frete()
+
+        return subtotal - desconto + valor_frete

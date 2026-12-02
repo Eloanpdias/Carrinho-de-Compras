@@ -67,3 +67,20 @@ print("\n--- Testando Fábricas ---")
 print("Frete padrão: R$", frete1.calcular_frete())
 print("Frete expresso: R$", frete2.calcular_frete())
 print("Retirada na loja: R$", frete3.calcular_frete())
+
+carrinho.definir_frete(frete1)
+carrinho.definir_cupom(cupom_percentual)
+
+print("\n--- Resumo da Compra ---")
+print("Subtotal: R$", carrinho.calcular_subtotal())
+print("Desconto: R$", cupom_percentual.calcular_desconto(carrinho.calcular_subtotal()))
+print("Frete: R$", frete1.calcular_frete())
+print("Total: R$", carrinho.calcular_total())
+
+print("\n--- Testando Troca de Fretes ---")
+
+carrinho.definir_frete(frete2)
+print("Total com frete expresso: R$", carrinho.calcular_total())
+
+carrinho.definir_frete(frete3)
+print("Total com retirada na loja: R$", carrinho.calcular_total())
